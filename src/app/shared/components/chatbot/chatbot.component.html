@@ -1,0 +1,124 @@
+<!-- Floating Button -->
+<button class="chat-fab" (click)="toggleChat()" [class.active]="isOpen" title="JobMatch Assistant">
+    @if (!isOpen) {
+    <span class="fab-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path
+                d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"
+                fill="white" />
+            <path d="M8 10.5h8M8 13.5h5" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+    </span>
+    }
+    @if (isOpen) {
+    <span class="fab-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M18 6L6 18M6 6l12 12" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+    </span>
+    }
+    @if (!isOpen && unreadCount > 0) {
+    <span class="fab-badge">{{ unreadCount }}</span>
+    }
+</button>
+
+<!-- Chat Window -->
+<div class="chat-window" [class.open]="isOpen">
+    <!-- Header -->
+    <div class="chat-header">
+        <div class="chat-header-info">
+            <div class="bot-avatar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.2)" />
+                    <path d="M9 9h.01M15 9h.01M9 15s1 2 3 2 3-2 3-2" stroke="white" stroke-width="1.5"
+                        stroke-linecap="round" />
+                </svg>
+            </div>
+            <div>
+                <div class="bot-name">JobMatch Assistant</div>
+                <div class="bot-status">
+                    <span class="status-dot"></span> En ligne · IA
+                </div>
+            </div>
+        </div>
+        <button class="close-btn" (click)="toggleChat()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M18 6L6 18M6 6l12 12" stroke="white" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Messages -->
+    <div class="chat-messages" #messagesContainer>
+        @for (msg of messages; track msg.timestamp) {
+        <div class="message-wrapper" [class.user-wrapper]="msg.role === 'user'">
+            <!-- Bot avatar -->
+            @if (msg.role === 'bot') {
+            <div class="msg-avatar">🤖</div>
+            }
+
+            <div class="message" [class.user-msg]="msg.role === 'user'" [class.bot-msg]="msg.role === 'bot'">
+                <!-- Text with markdown-like bold -->
+                <div class="msg-text" [innerHTML]="formatText(msg.text)"></div>
+
+                <!-- Steps -->
+                @if (msg.steps && msg.steps.length) {
+                <ol class="msg-steps">
+                    @for (step of msg.steps; track step) {
+                    <li (click)="handleStepClick(step)">
+                        {{ step }}
+                    </li>
+                    }
+                </ol>
+                }
+
+                <!-- Links -->
+                @if (msg.links && msg.links.length) {
+                <div class="msg-links">
+                    @for (link of msg.links; track link.url) {
+                    <button class="msg-link-btn" (click)="navigate(link.url)">
+                        {{ link.label }}
+                    </button>
+                    }
+                </div>
+                }
+
+                <div class="msg-time">{{ msg.timestamp | date:'HH:mm' }}</div>
+            </div>
+        </div>
+        }
+
+        <!-- Typing indicator -->
+        @if (isTyping) {
+        <div class="message-wrapper">
+            <div class="msg-avatar">🤖</div>
+            <div class="bot-msg message typing-indicator">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        }
+    </div>
+
+    <!-- Quick suggestions -->
+    @if (showSuggestions) {
+    <div class="quick-suggestions">
+        @for (s of suggestions; track s) {
+        <button class="suggestion-chip" (click)="sendSuggestion(s)">
+            {{ s }}
+        </button>
+        }
+    </div>
+    }
+
+    <!-- Input -->
+    <div class="chat-input-area">
+        <input #inputField type="text" class="chat-input" [(ngModel)]="userInput" (keyup.enter)="sendMessage()"
+            placeholder="Posez votre question..." [disabled]="isTyping" />
+        <button class="send-btn" (click)="sendMessage()" [disabled]="!userInput.trim() || isTyping">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="white" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+    </div>
+</div>

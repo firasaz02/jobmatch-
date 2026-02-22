@@ -1,0 +1,81 @@
+<div class="jm-page-header">
+    <div class="jm-header-info">
+        <h1>Gestion des Utilisateurs</h1>
+        <p>Pilotez les accès et modérez la communauté JobMatch ({{ filteredUsers.length }} actifs).</p>
+    </div>
+    <div class="jm-header-actions">
+        <div class="jm-search-bar">
+            <i class="bi bi-search"></i>
+            <input type="text" class="jm-input" [(ngModel)]="searchTerm" (ngModelChange)="applyFilter()"
+                placeholder="Nom, email, lieu...">
+        </div>
+        <button class="jm-btn jm-btn-outline" (click)="exportUsers()">
+            <i class="bi bi-download"></i> Exporter
+        </button>
+    </div>
+</div>
+
+<div class="jm-card jm-table-card">
+    <div class="jm-table-wrapper">
+        <table class="jm-table">
+            <thead>
+                <tr>
+                    <th>Utilisateur</th>
+                    <th>Rôle</th>
+                    <th>Localisation</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (user of filteredUsers; track user.id) {
+                <tr>
+                    <td>
+                        <div class="jm-td-user">
+                            <div class="jm-user-avatar">{{ user.name.charAt(0) }}</div>
+                            <div class="jm-user-details">
+                                <div class="jm-user-name">{{ user.name }}</div>
+                                <div class="jm-user-email">{{ user.email }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="jm-badge" [ngClass]="'jm-badge-' + user.role">
+                            {{ user.role === 'student' ? 'Diplômé' : user.role === 'recruiter' ? 'Recruteur' : 'Admin'
+                            }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="jm-td-location">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>{{ user.gouvernorat || 'Tunis' }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="jm-status-pill" [ngClass]="user.status === 'active' ? 'active' : 'suspended'">
+                            {{ user.status === 'active' ? 'Actif' : 'Suspendu' }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="jm-table-actions">
+                            <button class="jm-btn-icon" title="Voir"><i class="bi bi-eye"></i></button>
+                            <button class="jm-btn-icon warning" title="Suspendre" (click)="banUser(user.id)">
+                                <i class="bi bi-slash-circle"></i>
+                            </button>
+                            <button class="jm-btn-icon danger" title="Supprimer"><i class="bi bi-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+                }
+                @if (filteredUsers.length === 0) {
+                <tr>
+                    <td colspan="5" class="jm-table-empty">
+                        <i class="bi bi-people"></i>
+                        <p>Aucun utilisateur correspondant à votre recherche.</p>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

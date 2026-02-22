@@ -1,0 +1,45 @@
+<nav class="jm-navbar jm-glass">
+    <div class="jm-navbar-content">
+        <a class="jm-logo" routerLink="/">
+            <i class="bi bi-intersect"></i>
+            <span>JobMatch <span class="highlight">AI</span></span>
+        </a>
+
+        <div class="jm-navbar-actions">
+            <!-- Theme Toggle -->
+            <button class="jm-icon-btn" (click)="themeService.toggleTheme()">
+                <i class="bi" [class.bi-moon-fill]="themeService.darkMode()"
+                    [class.bi-sun-fill]="!themeService.darkMode()"></i>
+            </button>
+
+            <!-- Notification Bell -->
+            <div class="jm-action-item position-relative" (click)="toggleNotif($event)">
+                <div class="jm-icon-btn" [class.active]="showNotif">
+                    <i class="bi bi-bell"></i>
+                    @if (notifService.unreadCount > 0) {
+                    <span class="jm-badge-dot"></span>
+                    }
+                </div>
+                @if (showNotif) {
+                <app-notification-dropdown (click)="$event.stopPropagation()"></app-notification-dropdown>
+                }
+            </div>
+
+            <!-- User Profile -->
+            <div class="jm-user-profile">
+                <div class="jm-avatar-wrapper">
+                    <img [src]="user?.avatar || 'https://i.pravatar.cc/150?u=user'" class="jm-avatar" alt="Avatar">
+                    <div class="jm-status-indicator"></div>
+                </div>
+                <div class="jm-user-info">
+                    <span class="jm-user-name">{{ user?.name }}</span>
+                    <span class="jm-user-role badge-role">{{ user?.role === 'student' ? 'Diplômé' : user?.role |
+                        titlecase }}</span>
+                </div>
+                <button class="jm-logout-btn" (click)="logout()" title="Déconnexion">
+                    <i class="bi bi-power"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>

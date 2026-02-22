@@ -1,0 +1,102 @@
+<div class="jm-page-header">
+    <div class="jm-header-info">
+        <h1>Candidats : {{ job?.title || 'Chargement...' }}</h1>
+        <p>Analyse IA de {{ candidates.length }} profils postulants.</p>
+    </div>
+    <div class="jm-header-actions">
+        <a class="jm-btn jm-btn-outline" routerLink="/recruiter/my-jobs">
+            <i class="bi bi-arrow-left"></i> Retour
+        </a>
+    </div>
+</div>
+
+@if (loading) {
+<div class="jm-loading-container">
+    <div class="jm-spinner"></div>
+</div>
+}
+
+@if (!loading && candidates.length > 0) {
+<div class="jm-card jm-candidates-card">
+    <div class="jm-table-wrapper">
+        <table class="jm-table">
+            <thead>
+                <tr>
+                    <th>Profil</th>
+                    <th>Score IA</th>
+                    <th>Proximité</th>
+                    <th>Matching Technique</th>
+                    <th class="text-right">Décision</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (candidate of candidates; track candidate.id) {
+                <tr>
+                    <td>
+                        <div class="jm-td-candidate">
+                            <div class="jm-candidate-avatar">
+                                <i class="bi bi-person"></i>
+                            </div>
+                            <div class="jm-candidate-info">
+                                <div class="jm-candidate-name">{{ candidate.name }}</div>
+                                <div class="jm-candidate-meta">{{ candidate.email }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="jm-td-score" [style.color]="getScoreColor(candidate.semanticScore)">
+                            <span class="jm-score-value">{{ candidate.semanticScore * 100 | number:'1.0-0' }}%</span>
+                            <div class="jm-score-bar">
+                                <div class="jm-score-fill" [style.width.%]="candidate.semanticScore * 100"
+                                    [style.background-color]="getScoreColor(candidate.semanticScore)"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="jm-status-badge" [class.active]="candidate.proximityLabel === 'Même gouvernorat'">
+                            <i class="bi bi-geo-alt"></i> {{ candidate.proximityLabel }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="jm-skill-tags">
+                            @for (skill of candidate.matchedKeywords; track skill) {
+                            <span class="jm-tag positive">{{ skill }}</span>
+                            }
+                            @for (skill of candidate.missingSkills; track skill) {
+                            <span class="jm-tag negative">{{ skill }}</span>
+                            }
+                        </div>
+                    </td>
+                    <td>
+                        <div class="jm-table-actions justify-end">
+                            <button class="jm-btn-icon success" (click)="updateStatus(candidate.id, 'accepted')"
+                                title="Accepter">
+                                <i class="bi bi-check-lg"></i>
+                            </button>
+                            <button class="jm-btn-icon neutral" (click)="updateStatus(candidate.id, 'viewed')"
+                                title="Marquer comme lu">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <button class="jm-btn-icon danger" (click)="updateStatus(candidate.id, 'rejected')"
+                                title="Refuser">
+                                <i class="bi bi-x"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+}
+
+@if (!loading && candidates.length === 0) {
+<div class="jm-empty-state-card">
+    <div class="jm-card jm-empty-inner">
+        <div class="jm-empty-icon mb-4"><i class="bi bi-people"></i></div>
+        <h2>Aucun candidat pour le moment</h2>
+        <p>Dès qu'un diplômé postule, son profil analysé par l'IA apparaîtra ici.</p>
+    </div>
+</div>
+}

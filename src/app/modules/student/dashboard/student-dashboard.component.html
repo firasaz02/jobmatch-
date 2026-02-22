@@ -1,0 +1,122 @@
+<div class="jm-page-header jm-glass">
+    <div class="jm-header-info">
+        <h1>Dashboard <span class="text-gradient">Diplômé</span></h1>
+        <p>Bienvenue Sarah, voici vos recommandations personnalisées.</p>
+    </div>
+    <div class="jm-header-actions">
+        <button class="jm-btn jm-btn-primary">
+            <i class="bi bi-cloud-upload"></i> CV Mis à jour
+        </button>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="jm-row mb-4">
+    <div class="jm-col jm-col-4">
+        <div class="jm-card jm-glass h-100 p-4 text-center">
+            <h4 class="mb-4 fw-800">Score Matching</h4>
+            <app-stat-chart type="doughnut" [data]="scoreData" [options]="doughnutOptions"
+                height="200px"></app-stat-chart>
+            <div class="mt-4">
+                <span class="badge jm-badge-primary">Profil à 85% complet</span>
+            </div>
+        </div>
+    </div>
+    <div class="jm-col jm-col-8">
+        <div class="jm-card jm-glass h-100 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="m-0 fw-800">Activité Hebdomadaire</h4>
+                <div class="jm-chart-legend">
+                    <span class="leg-item"><i class="bi bi-circle-fill vues"></i> Vues Profil</span>
+                    <span class="leg-item"><i class="bi bi-circle-fill apps"></i> Candidatures</span>
+                </div>
+            </div>
+            <app-stat-chart type="line" [data]="activityData" [options]="lineOptions" height="280px"></app-stat-chart>
+        </div>
+    </div>
+</div>
+
+<!-- Student KPI Stats -->
+<div class="jm-stats-row mb-4">
+    <div class="jm-stat-item jm-glass">
+        <div class="jm-stat-circle p-light"><i class="bi bi-briefcase"></i></div>
+        <div class="jm-stat-data">
+            <span class="val">{{ stats.jobsCount }}</span>
+            <span class="lab">Offres compatibles</span>
+        </div>
+    </div>
+    <div class="jm-stat-item jm-glass">
+        <div class="jm-stat-circle s-light"><i class="bi bi-send-check"></i></div>
+        <div class="jm-stat-data">
+            <span class="val">{{ stats.applicationsCount }}</span>
+            <span class="lab">Candidatures</span>
+        </div>
+    </div>
+    <div class="jm-stat-item jm-glass">
+        <div class="jm-stat-circle i-light"><i class="bi bi-percent"></i></div>
+        <div class="jm-stat-data">
+            <span class="val">{{ stats.avgMatchScore }}%</span>
+            <span class="lab">Score moyen Match</span>
+        </div>
+    </div>
+</div>
+
+<div class="jm-dashboard-grid">
+    <!-- Main Content: Job List -->
+    <div class="jm-main-section">
+        <div class="jm-section-title d-flex justify-content-between align-items-center mb-3">
+            <h2>Recommandations <span class="badge-ai">IA Match</span></h2>
+            <select class="jm-select">
+                <option>Pertinence</option>
+                <option>Plus récent</option>
+                <option>Score élevé</option>
+            </select>
+        </div>
+
+        @if (loading) {
+        <div class="jm-loading">
+            <div class="jm-spinner"></div>
+            <p>Intelligence Artificielle en action...</p>
+        </div>
+        }
+
+        @if (!loading) {
+        <div class="jm-job-list">
+            @for (job of topMatches; track job.id) {
+            <app-job-card [job]="job"></app-job-card>
+            }
+
+            <div class="jm-view-more mt-4">
+                <button class="jm-btn jm-btn-outline w-100" routerLink="/student/jobs">
+                    Explorer toutes les opportunités <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        }
+    </div>
+
+    <!-- Side Content: Tips & Profile -->
+    <div class="jm-side-section">
+        <div class="jm-card jm-glass mb-4">
+            <div class="jm-ai-tip">
+                <div class="tip-icon"><i class="bi bi-stars"></i></div>
+                <div class="tip-body">
+                    <h4>Conseil JobMatch</h4>
+                    <p>Ajoutez "Angular Testing" à vos compétences pour augmenter votre score de matching de 15%.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="jm-card jm-card-premium">
+            <h3>Localisation</h3>
+            <p class="text-muted small mb-3">Postes disponibles près de vous (Tunis)</p>
+            <div class="jm-location-stat">
+                <div class="loc-val">{{ stats.localJobs }}</div>
+                <div class="loc-lab">Offres à moins de 20km</div>
+            </div>
+            <button class="jm-btn jm-btn-primary w-100 mt-3">
+                Voir sur la carte
+            </button>
+        </div>
+    </div>
+</div>

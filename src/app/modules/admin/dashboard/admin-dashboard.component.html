@@ -1,0 +1,144 @@
+<div class="jm-page-header">
+    <div class="jm-header-info">
+        <h1>Panneau <span class="text-gradient">Admin</span></h1>
+        <p>Aperçu global de la plateforme JobMatch AI.</p>
+    </div>
+    <div class="jm-header-actions">
+        <button class="jm-btn jm-btn-outline">
+            <i class="bi bi-download"></i> Rapport Global
+        </button>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="jm-row mb-4">
+    <div class="jm-col jm-col-8">
+        <div class="jm-card jm-glass h-100 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="m-0 fw-800">Croissance de la Plateforme</h4>
+                <div class="jm-chart-legend">
+                    <span class="leg-item"><i class="bi bi-circle-fill users"></i> Utilisateurs</span>
+                    <span class="leg-item"><i class="bi bi-circle-fill jobs"></i> Offres</span>
+                </div>
+            </div>
+            <app-stat-chart type="line" [data]="growthData" [options]="lineOptions" height="300px"></app-stat-chart>
+        </div>
+    </div>
+    <div class="jm-col jm-col-4">
+        <div class="jm-card jm-glass h-100 p-4">
+            <h4 class="mb-4 fw-800">Répartition Utilisateurs</h4>
+            <app-stat-chart type="doughnut" [data]="userDistData" [options]="doughnutOptions"
+                height="250px"></app-stat-chart>
+        </div>
+    </div>
+</div>
+
+<!-- KPI Grid -->
+<div class="jm-stats-grid mb-4">
+    <div class="jm-stat-card jm-glass">
+        <div class="jm-stat-icon p-light"><i class="bi bi-people"></i></div>
+        <div class="jm-stat-content">
+            <div class="jm-stat-value">{{ stats.users }}</div>
+            <div class="jm-stat-label">Utilisateurs</div>
+        </div>
+    </div>
+    <div class="jm-stat-card jm-glass">
+        <div class="jm-stat-icon s-light"><i class="bi bi-briefcase"></i></div>
+        <div class="jm-stat-content">
+            <div class="jm-stat-value">{{ stats.jobs }}</div>
+            <div class="jm-stat-label">Offres actives</div>
+        </div>
+    </div>
+    <div class="jm-stat-card jm-glass">
+        <div class="jm-stat-icon a-light"><i class="bi bi-file-earmark-text"></i></div>
+        <div class="jm-stat-content">
+            <div class="jm-stat-value">{{ stats.applications }}</div>
+            <div class="jm-stat-label">Candidatures</div>
+        </div>
+    </div>
+    <div class="jm-stat-card jm-glass">
+        <div class="jm-stat-icon i-light"><i class="bi bi-cpu"></i></div>
+        <div class="jm-stat-content">
+            <div class="jm-stat-value">{{ stats.matches }}</div>
+            <div class="jm-stat-label">Matchs IA</div>
+        </div>
+    </div>
+</div>
+
+<div class="jm-dashboard-content">
+    <!-- Activity Section -->
+    <div class="jm-main-section">
+        <div class="jm-card jm-glass no-padding">
+            <div class="jm-section-header px-4 pt-4">
+                <h3>Flux d'Activité Système</h3>
+                <a routerLink="/admin/users" class="jm-link">Audit complet</a>
+            </div>
+
+            @if (loading) {
+            <div class="jm-loading">
+                <div class="jm-spinner"></div>
+                <span>Analyse des logs système...</span>
+            </div>
+            }
+
+            @if (!loading) {
+            <div class="jm-activity-list mt-2">
+                @for (activity of recentActivity; track $index) {
+                <div class="jm-activity-item px-4">
+                    <div class="jm-activity-icon"
+                        [style.background-color]="'var(--' + (activity.color || 'primary') + '-light)'"
+                        [style.color]="'var(--' + (activity.color || 'primary') + ')'">
+                        <i [className]="activity.icon"></i>
+                    </div>
+                    <div class="jm-activity-info">
+                        <div class="jm-activity-title">{{ activity.action }}</div>
+                        <div class="jm-activity-subtitle">{{ activity.details }}</div>
+                    </div>
+                    <div class="jm-activity-time">{{ activity.time }}</div>
+                </div>
+                }
+            </div>
+            }
+        </div>
+    </div>
+
+    <!-- Quick Controls -->
+    <div class="jm-side-section">
+        <div class="jm-card jm-glass mb-4">
+            <h3>Contrôles</h3>
+            <div class="jm-action-list">
+                <a routerLink="/admin/users" class="jm-action-item">
+                    <i class="bi bi-shield-lock"></i>
+                    <span>Gestion des privilèges</span>
+                </a>
+                <a routerLink="/admin/jobs" class="jm-action-item">
+                    <i class="bi bi-check2-all"></i>
+                    <span>Modération contenu</span>
+                </a>
+                <a routerLink="/admin/stats" class="jm-action-item">
+                    <i class="bi bi-graph-up-arrow"></i>
+                    <span>Analytique</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="jm-card jm-card-premium">
+            <div class="jm-premium-icon"><i class="bi bi-hdd-network"></i></div>
+            <h3>État du Serveur</h3>
+            <div class="jm-server-info mt-3">
+                <div class="jm-stat-mini">
+                    <div class="mini-label"><span>CPU</span><span>12%</span></div>
+                    <div class="jm-progress">
+                        <div class="jm-bar" style="width: 12%"></div>
+                    </div>
+                </div>
+                <div class="jm-stat-mini mt-3">
+                    <div class="mini-label"><span>RAM</span><span>45%</span></div>
+                    <div class="jm-progress">
+                        <div class="jm-bar" style="width: 45%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

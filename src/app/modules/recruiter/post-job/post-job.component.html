@@ -1,0 +1,111 @@
+<div class="jm-page-header jm-glass">
+    <div class="jm-header-info">
+        <h1>{{ editing ? 'Modifier l\'offre' : 'Publier une Nouvelle Offre' }}</h1>
+        <p>Définissez vos besoins et laissez notre IA trouver le candidat idéal.</p>
+    </div>
+    <div class="jm-header-actions">
+        <a routerLink="/recruiter/my-jobs" class="jm-btn jm-btn-outline">Annuler</a>
+        <button class="jm-btn jm-btn-primary" [disabled]="jobForm.invalid || submitting" (click)="onSubmit()">
+            @if (submitting) {
+            <span class="jm-spinner mr-2"></span>
+            }
+            {{ submitting ? 'Traitement...' : (editing ? 'Mettre à jour' : 'Publier maintenant') }}
+        </button>
+    </div>
+</div>
+
+<form [formGroup]="jobForm" class="jm-form-layout">
+    <!-- Main Content: Basic Info -->
+    <div class="jm-form-main">
+        <div class="jm-card jm-glass p-4">
+            <div class="jm-form-section">
+                <h3 class="mb-4 d-flex align-items-center gap-2">
+                    <i class="bi bi-info-circle text-primary"></i> Détails du Poste
+                </h3>
+
+                <div class="jm-form-group mb-4">
+                    <label class="jm-label">Titre de l'opportunité <span class="text-danger">*</span></label>
+                    <input type="text" class="jm-input jm-input-lg" formControlName="title"
+                        placeholder="ex: Senior Frontend Engineer (Angular)">
+                    @if (jobForm.get('title')?.touched && jobForm.get('title')?.invalid) {
+                    <div class="jm-input-error">
+                        Un titre accrocheur est indispensable pour attirer les candidats.
+                    </div>
+                    }
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="jm-form-group">
+                            <label class="jm-label">Type de contrat <span class="text-danger">*</span></label>
+                            <select class="jm-input" formControlName="type">
+                                <option value="CDI">🚀 CDI (Temps plein)</option>
+                                <option value="CDD">🕒 CDD (Durée déterminée)</option>
+                                <option value="Stage">🎓 Stage / PFE</option>
+                                <option value="Freelance">💻 Freelance / Mission</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="jm-form-group">
+                            <label class="jm-label">Gouvernorat <span class="text-danger">*</span></label>
+                            <select class="jm-input" formControlName="gouvernorat">
+                                <option value="Tunis">Tunis</option>
+                                <option value="Ariana">Ariana</option>
+                                <option value="Sfax">Sfax</option>
+                                <option value="Sousse">Sousse</option>
+                                <option value="Bizerte">Bizerte</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="jm-form-group mt-4">
+                    <label class="jm-label">Description du poste <span class="text-danger">*</span></label>
+                    <textarea class="jm-input jm-textarea" rows="10" formControlName="description"
+                        placeholder="Décrivez les missions, l'environnement technique et ce que vous attendez du candidat idéal..."></textarea>
+                    @if (jobForm.get('description')?.touched && jobForm.get('description')?.invalid) {
+                    <div class="jm-input-error">
+                        Une description détaillée améliore la précision du matching IA.
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar: Skills & Utils -->
+    <div class="jm-form-aside">
+        <div class="jm-card jm-glass p-4 mb-4">
+            <div class="jm-section-header mb-3">
+                <h3 class="m-0"><i class="bi bi-lightning-charge text-warning"></i> Compétences</h3>
+                <span class="jm-count jm-glass">{{ skillsArray.length }}/10</span>
+            </div>
+            <p class="small text-muted mb-3">Ajoutez les mots-clés essentiels pour notre algorithme.</p>
+
+            <div class="jm-skill-builder" formArrayName="skills">
+                @for (skill of skillsArray.controls; track i; let i = $index) {
+                <div class="jm-skill-input-group mb-2">
+                    <input type="text" class="jm-input jm-input-sm" [formControlName]="i" placeholder="ex: Angular">
+                    <button type="button" class="jm-btn-icon-danger" (click)="removeSkill(i)" title="Supprimer">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+                }
+
+                <button type="button" class="jm-btn jm-btn-outline-primary jm-btn-sm w-100 mt-2" (click)="addSkill()"
+                    [disabled]="skillsArray.length >= 10">
+                    <i class="bi bi-plus-circle me-1"></i> Ajouter une compétence
+                </button>
+            </div>
+        </div>
+
+        <div class="jm-card jm-glass p-4">
+            <div class="jm-form-group">
+                <label class="jm-label"><i class="bi bi-cash-coin me-1"></i> Salaire proposé (Optionnel)</label>
+                <input type="text" class="jm-input" formControlName="salary" placeholder="ex: 2.5k - 3.5k TND">
+                <p class="small text-muted mt-2 mb-0">Indiquer une fourchette attire +30% de candidats.</p>
+            </div>
+        </div>
+    </div>
+</form>

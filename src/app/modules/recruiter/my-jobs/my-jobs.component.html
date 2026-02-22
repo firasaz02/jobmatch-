@@ -1,0 +1,91 @@
+<div class="jm-page-header">
+    <div class="jm-header-info">
+        <h1>Mes Offres Publiées</h1>
+        <p>Gérez vos annonces et suivez les candidatures en temps réel ({{ jobs.length }} actives).</p>
+    </div>
+    <div class="jm-header-actions">
+        <a routerLink="/recruiter/post-job" class="jm-btn jm-btn-primary">
+            <i class="bi bi-plus-lg"></i> Publier une offre
+        </a>
+    </div>
+</div>
+
+@if (loading) {
+<div class="jm-loading-container">
+    <app-loader message="Synchronisation de vos offres..."></app-loader>
+</div>
+}
+
+@if (!loading && jobs.length > 0) {
+<div class="jm-card jm-table-card">
+    <div class="jm-table-wrapper">
+        <table class="jm-table">
+            <thead>
+                <tr>
+                    <th>Offre & Type</th>
+                    <th>Publication</th>
+                    <th>Localisation</th>
+                    <th>Statut</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (job of jobs; track job.id) {
+                <tr>
+                    <td>
+                        <div class="jm-td-job">
+                            <div class="jm-job-icon"><i class="bi bi-briefcase"></i></div>
+                            <div class="jm-job-details">
+                                <div class="jm-job-title">{{ job.title }}</div>
+                                <div class="jm-job-type">{{ job.type }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="jm-td-date">
+                            <i class="bi bi-calendar4-event"></i>
+                            <span>{{ job.createdAt | date:'dd MMM yyyy' }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="jm-td-location">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>{{ job.gouvernorat }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="jm-status-badge active">Public</span>
+                    </td>
+                    <td>
+                        <div class="jm-table-actions justify-end">
+                            <a [routerLink]="['/recruiter/candidates', job.id]" class="jm-btn jm-btn-outline jm-btn-sm">
+                                <i class="bi bi-people"></i> Candidats
+                            </a>
+                            <a [routerLink]="['/recruiter/post-job', job.id]" class="jm-btn-icon" title="Modifier">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <button (click)="deleteJob(job.id)" class="jm-btn-icon danger" title="Supprimer">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+}
+
+@if (!loading && jobs.length === 0) {
+<div class="jm-empty-state-card">
+    <div class="jm-card jm-empty-inner">
+        <div class="jm-empty-icon mb-4"><i class="bi bi-clipboard-plus"></i></div>
+        <h2>Prêt à recruter ?</h2>
+        <p>Vous n'avez pas encore d'offres en ligne. Commencez par publier votre premier besoin.</p>
+        <a routerLink="/recruiter/post-job" class="jm-btn jm-btn-primary mt-4">
+            Lancer une campagne
+        </a>
+    </div>
+</div>
+}

@@ -1,0 +1,77 @@
+<div class="jm-auth-header">
+    <h2>Créer votre compte</h2>
+    <p>Rejoignez la communauté JobMatch et boostez votre carrière.</p>
+</div>
+
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="jm-auth-form">
+    <div class="jm-form-group">
+        <label class="jm-label">Nom complet</label>
+        <div class="jm-input-wrapper">
+            <i class="bi bi-person"></i>
+            <input type="text" class="jm-input" formControlName="name" placeholder="Ex: Ahmed Ben Salah">
+        </div>
+        @if (f['name'].touched && f['name'].invalid) {
+        <div class="text-danger small mt-2 fw-semibold">
+            Nom requis
+        </div>
+        }
+    </div>
+
+    <div class="jm-form-group">
+        <label class="jm-label">Email Professionnel</label>
+        <div class="jm-input-wrapper">
+            <i class="bi bi-envelope"></i>
+            <input type="email" class="jm-input" formControlName="email" placeholder="votre@email.com">
+        </div>
+        @if (f['email'].touched && f['email'].invalid) {
+        <div class="text-danger small mt-2 fw-semibold">
+            Email invalide
+        </div>
+        }
+    </div>
+
+    <div class="jm-form-group">
+        <label class="jm-label">Vous êtes ?</label>
+        <div class="jm-role-toggle">
+            <label class="toggle-option">
+                <input type="radio" formControlName="role" value="student">
+                <div class="toggle-box">
+                    <i class="bi bi-mortarboard"></i>
+                    <span>Diplômé</span>
+                </div>
+            </label>
+            <label class="toggle-option">
+                <input type="radio" formControlName="role" value="recruiter">
+                <div class="toggle-box">
+                    <i class="bi bi-building"></i>
+                    <span>Recruteur</span>
+                </div>
+            </label>
+        </div>
+    </div>
+
+    <div class="jm-form-group">
+        <label class="jm-label">Mot de passe</label>
+        <div class="jm-input-wrapper">
+            <i class="bi bi-shield-lock"></i>
+            <input type="password" class="jm-input" formControlName="password" placeholder="••••••••">
+        </div>
+        @if (f['password'].touched && f['password'].invalid) {
+        <div class="text-danger small mt-2 fw-semibold">
+            Minimum 6 caractères
+        </div>
+        }
+    </div>
+
+    <button type="submit" class="jm-btn jm-btn-primary w-100 py-3 mt-4" [disabled]="registerForm.invalid || loading">
+        @if (loading) {
+        <span class="jm-spinner"></span>
+        }
+        {{ loading ? 'Création...' : "S'inscrire gratuitement" }}
+    </button>
+
+    <div class="jm-auth-footer">
+        <span>Déjà un compte ?</span>
+        <a routerLink="/auth/login" class="jm-link">Se connecter</a>
+    </div>
+</form>

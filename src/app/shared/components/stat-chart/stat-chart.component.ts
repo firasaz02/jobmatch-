@@ -11,22 +11,8 @@ Chart.register(...registerables);
   selector: 'app-stat-chart',
   standalone: true,
   imports: [CommonModule, BaseChartDirective],
-  template: `
-    <div class="chart-container" [style.height]="height">
-      <canvas baseChart
-              [data]="data"
-              [options]="chartOptions"
-              [type]="type">
-      </canvas>
-    </div>
-  `,
-  styles: [`
-    .chart-container {
-      position: relative;
-      width: 100%;
-      min-height: 200px;
-    }
-  `]
+  templateUrl: './stat-chart.component.html',
+  styleUrls: ['./stat-chart.component.css']
 })
 export class StatChartComponent implements OnChanges {
   @Input() type: ChartType = 'line';

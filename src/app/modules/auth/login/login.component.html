@@ -1,0 +1,59 @@
+<div class="jm-auth-header">
+    <h2>Ravi de vous revoir</h2>
+    <p>Connectez-vous pour accéder à votre espace personnalisé.</p>
+</div>
+
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="jm-auth-form">
+    <div class="jm-form-group">
+        <label class="jm-label">Identifiant ou Email</label>
+        <div class="jm-input-wrapper">
+            <i class="bi bi-person"></i>
+            <input type="text" class="jm-input" formControlName="email" placeholder="admin, Sarah, ou votre email">
+        </div>
+    </div>
+
+    <div class="jm-form-group">
+        <div class="jm-label-row">
+            <label class="jm-label">Mot de passe</label>
+            <a routerLink="/auth/forgot-password" class="jm-forgot">Oublié ?</a>
+        </div>
+        <div class="jm-input-wrapper">
+            <i class="bi bi-shield-lock"></i>
+            <input type="password" class="jm-input" formControlName="password" placeholder="••••••••">
+        </div>
+    </div>
+
+    <div class="jm-role-selection">
+        <p class="jm-role-label">Accès Rapide Démo</p>
+        <div class="jm-role-buttons">
+            <button type="button" class="jm-role-btn student" (click)="quickLogin('student')">
+                <div class="role-icon"><i class="bi bi-mortarboard"></i></div>
+                <div class="role-info">
+                    <span class="role-name">Diplômé</span>
+                    <span class="role-desc">Accès candidat</span>
+                </div>
+            </button>
+            <button type="button" class="jm-role-btn recruiter" (click)="quickLogin('recruiter')">
+                <div class="role-icon"><i class="bi bi-building"></i></div>
+                <div class="role-info">
+                    <span class="role-name">Recruteur</span>
+                    <span class="role-desc">Espace entreprise</span>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <div class="jm-divider"><span>OU</span></div>
+
+    <button type="submit" class="jm-btn jm-btn-primary w-100 py-3" [disabled]="loading">
+        @if (loading) {
+        <span class="jm-spinner"></span>
+        }
+        {{ loading ? 'Authentification...' : 'Accès Plateforme' }}
+    </button>
+
+    <div class="jm-auth-footer">
+        <span>Nouveau sur JobMatch ?</span>
+        <a routerLink="/auth/register" class="jm-link">Créer un compte</a>
+    </div>
+</form>

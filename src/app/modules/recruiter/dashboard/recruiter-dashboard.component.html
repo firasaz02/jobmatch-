@@ -1,0 +1,128 @@
+<div class="jm-page-header jm-glass">
+    <div class="jm-header-info">
+        <h1>Dashboard <span class="text-gradient">Recruteur</span></h1>
+        <p>Bienvenue chez TechCo, voici l'analyse de vos talents.</p>
+    </div>
+    <div class="jm-header-actions">
+        <a routerLink="/recruiter/post-job" class="jm-btn jm-btn-primary">
+            <i class="bi bi-plus-lg"></i> Publier une offre
+        </a>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="jm-row mb-4">
+    <div class="jm-col jm-col-6">
+        <div class="jm-card jm-glass h-100 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="m-0 fw-800">Pipeline Candidats</h4>
+                <span class="jm-badge jm-badge-primary">Temps Réel</span>
+            </div>
+            <app-stat-chart type="bar" [data]="pipelineData" [options]="barOptions" height="300px"></app-stat-chart>
+        </div>
+    </div>
+    <div class="jm-col jm-col-6">
+        <div class="jm-card jm-glass h-100 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="m-0 fw-800">Activité Hebdomadaire</h4>
+                <div class="jm-chart-legend">
+                    <span class="leg-item"><i class="bi bi-circle-fill vues"></i> Vues</span>
+                    <span class="leg-item"><i class="bi bi-circle-fill apps"></i> Candidatures</span>
+                </div>
+            </div>
+            <app-stat-chart type="line" [data]="activityData" [options]="lineOptions" height="300px"></app-stat-chart>
+        </div>
+    </div>
+</div>
+
+<!-- Recruiter KPI Stats -->
+<div class="jm-stats-row mb-4">
+    <div class="jm-stat-item jm-glass">
+        <div class="jm-stat-circle s-light"><i class="bi bi-briefcase-fill"></i></div>
+        <div class="jm-stat-data">
+            <span class="val">{{ stats.jobsPosted }}</span>
+            <span class="lab">Offres Actives</span>
+        </div>
+    </div>
+    <div class="jm-stat-item jm-glass">
+        <div class="jm-stat-circle p-light"><i class="bi bi-people-fill"></i></div>
+        <div class="jm-stat-data">
+            <span class="val">{{ stats.totalCandidates }}</span>
+            <span class="lab">Candidats IA Match</span>
+        </div>
+    </div>
+    <div class="jm-stat-item jm-glass">
+        <div class="jm-stat-circle a-light"><i class="bi bi-graph-up-arrow"></i></div>
+        <div class="jm-stat-data">
+            <span class="val">{{ stats.avgMatchScore }}%</span>
+            <span class="lab">Qualité Moyenne</span>
+        </div>
+    </div>
+</div>
+
+<div class="jm-dashboard-grid">
+    <!-- Activity Feed -->
+    <div class="jm-main-section">
+        <div class="jm-card jm-glass">
+            <div class="jm-section-header d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-800 m-0">Activité Récente</h3>
+                <a routerLink="/recruiter/my-jobs" class="jm-link">Gestion complète <i
+                        class="bi bi-chevron-right"></i></a>
+            </div>
+
+            @if (loading) {
+            <div class="jm-loading">
+                <div class="jm-spinner"></div>
+                <span>Synchronisation des données...</span>
+            </div>
+            }
+
+            @if (!loading) {
+            <div class="jm-activity-list">
+                @for (activity of recentActivity; track $index) {
+                <div class="jm-activity-item">
+                    <div class="jm-activity-icon"
+                        [style.background-color]="'var(--' + (activity.color || 'primary') + '-light)'"
+                        [style.color]="'var(--' + (activity.color || 'primary') + ')'">
+                        <i [className]="activity.icon"></i>
+                    </div>
+                    <div class="jm-activity-info">
+                        <div class="jm-activity-title">{{ activity.title }}</div>
+                        <div class="jm-activity-subtitle">{{ activity.subtitle }}</div>
+                    </div>
+                    <div class="jm-activity-time">{{ activity.time }}</div>
+                </div>
+                }
+            </div>
+            }
+        </div>
+    </div>
+
+    <!-- Tools Sidebar -->
+    <div class="jm-side-section">
+        <div class="jm-card jm-glass mb-4">
+            <h4 class="fw-800 mb-3">Outils Recruteur</h4>
+            <div class="jm-action-list">
+                <a routerLink="/recruiter/post-job" class="jm-action-item">
+                    <div class="action-icon"><i class="bi bi-plus-circle"></i></div>
+                    <span>Nouvelle offre</span>
+                </a>
+                <a routerLink="/recruiter/my-jobs" class="jm-action-item">
+                    <div class="action-icon"><i class="bi bi-kanban"></i></div>
+                    <span>Workflow Candidats</span>
+                </a>
+                <a routerLink="/recruiter/company-profile" class="jm-action-item">
+                    <div class="action-icon"><i class="bi bi-stars"></i></div>
+                    <span>Marque Employeur</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="jm-card jm-card-premium">
+            <div class="jm-premium-tag">PREMIUM</div>
+            <h3>Plan Recruteur Pro</h3>
+            <p class="small opacity-75">Accédez aux profils diplômés les plus pertinents avec l'IA avancée.</p>
+            <button class="jm-btn jm-btn-primary w-100 mt-3">Optimiser maintenant</button>
+        </div>
+    </div>
+</div>

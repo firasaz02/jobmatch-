@@ -1,0 +1,72 @@
+<div class="mb-4 jm-fade-in">
+    <a routerLink="/student/dashboard" class="jm-btn-back">
+        <i class="bi bi-arrow-left"></i> Retour au Dashboard
+    </a>
+</div>
+
+<div class="jm-page-header jm-glass mb-4">
+    <div class="jm-header-info">
+        <h1><i class="bi bi-file-earmark-check text-primary me-2"></i>Mes Candidatures</h1>
+        <p>Suivez en temps réel l'évolution de vos demandes auprès des recruteurs.</p>
+    </div>
+</div>
+
+@if (loading) {
+<div class="py-5">
+    <app-loader message="Récupération de vos candidatures..."></app-loader>
+</div>
+}
+
+@if (!loading && applications.length > 0) {
+<div class="row g-4 jm-fade-in">
+    @for (app of applications; track app.id) {
+    <div class="col-12">
+        <div class="jm-card jm-glass p-1">
+            <div class="d-flex align-items-center p-3 p-md-4">
+                <!-- Icon/Status Indicator -->
+                <div class="jm-app-status-icon me-4" [ngClass]="'jm-status-' + app.status">
+                    <i [ngClass]="getStatusIcon(app.status)"></i>
+                </div>
+
+                <!-- Main Info -->
+                <div class="flex-grow-1">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                        <h3 class="jm-app-title mb-0">{{ app.job?.title }}</h3>
+                        <span class="jm-status-badge" [ngClass]="'jm-badge-' + app.status">
+                            {{ getStatusLabel(app.status) }}
+                        </span>
+                    </div>
+                    <div class="jm-app-meta d-flex flex-wrap gap-3 mb-3">
+                        <span><i class="bi bi-building"></i> {{ app.job?.company }}</span>
+                        <span><i class="bi bi-geo-alt"></i> {{ app.job?.gouvernorat }}</span>
+                        <span><i class="bi bi-calendar3"></i> Postulé le {{ app.appliedAt | date:'dd MMM' }}</span>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <a [routerLink]="['/student/jobs', app.jobId]" class="jm-btn jm-btn-outline jm-btn-sm">
+                            Voir l'offre originale <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+}
+
+@if (!loading && applications.length === 0) {
+<div class="jm-empty-state py-5">
+    <div class="jm-glass p-5 rounded-5">
+        <i class="bi bi-inbox jm-display-icon"></i>
+        <h3>Aucune candidature</h3>
+        <p class="text-muted mb-4 text-center mx-auto" style="max-width: 400px;">
+            Vous n'avez pas encore envoyé de candidatures. Commencez à explorer les opportunités de carrière dès
+            maintenant !
+        </p>
+        <a routerLink="/student/jobs" class="jm-btn jm-btn-primary px-5">
+            Trouver un job
+        </a>
+    </div>
+</div>
+}

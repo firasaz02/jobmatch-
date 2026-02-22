@@ -1,0 +1,104 @@
+<div class="jm-page-header jm-glass">
+    <div class="jm-header-info">
+        <h1>Explorer les <span class="text-gradient">Opportunités</span></h1>
+        <p>Trouvez le poste qui correspond parfaitement à vos ambitions.</p>
+    </div>
+    <div class="jm-header-actions">
+        <button class="jm-btn jm-btn-primary" (click)="loadMatches()">
+            <i class="bi bi-stars"></i> Matching IA
+        </button>
+    </div>
+</div>
+
+<!-- Search & Filter Bar -->
+<div class="jm-filter-bar jm-glass mb-4 p-3">
+    <div class="row g-3 align-items-center">
+        <div class="col-lg-4">
+            <div class="jm-input-group">
+                <i class="bi bi-search"></i>
+                <input type="text" class="jm-input" [(ngModel)]="filters.keywords"
+                    placeholder="Poste, compétence ou entreprise..." (keyup.enter)="applyFilters()">
+            </div>
+        </div>
+        <div class="col-lg-2">
+            <div class="jm-input-group">
+                <i class="bi bi-geo-alt"></i>
+                <select class="jm-select" [(ngModel)]="filters.gouvernorat" (change)="applyFilters()">
+                    <option value="">Tous Lieux</option>
+                    <option value="Tunis">Tunis</option>
+                    <option value="Ariana">Ariana</option>
+                    <option value="Sousse">Sousse</option>
+                    <option value="Sfax">Sfax</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-2">
+            <div class="jm-input-group">
+                <i class="bi bi-briefcase"></i>
+                <select class="jm-select" [(ngModel)]="filters.type" (change)="applyFilters()">
+                    <option value="">Type Contrat</option>
+                    <option value="CDI">CDI</option>
+                    <option value="CDD">CDD</option>
+                    <option value="Stage">Stage</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-2">
+            <div class="jm-input-group">
+                <i class="bi bi-currency-dollar"></i>
+                <input type="number" class="jm-input" [(ngModel)]="filters.salaryMin" placeholder="Salaire Min"
+                    (keyup.enter)="applyFilters()">
+            </div>
+        </div>
+        <div class="col-lg-2">
+            <div class="d-flex gap-2">
+                <button class="jm-btn jm-btn-secondary w-100" (click)="applyFilters()">
+                    Filtrer
+                </button>
+                <button class="jm-btn jm-btn-icon jm-glass" (click)="resetFilters()" title="Réinitialiser">
+                    <i class="bi bi-arrow-clockwise"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="jm-results-header d-flex justify-content-between align-items-center mb-4 px-2">
+    <div class="jm-count text-muted">
+        <strong>{{ jobs.length }}</strong> offres disponibles
+    </div>
+    <div class="jm-sort d-flex align-items-center gap-3">
+        <span class="small fw-700 text-muted">Trier par :</span>
+        <select class="jm-select-minimal" [(ngModel)]="sortBy" (change)="sortJobs()">
+            <option value="latest">Plus récentes</option>
+            <option value="match">Meilleur Match</option>
+            <option value="proximity">Plus proche</option>
+        </select>
+    </div>
+</div>
+
+<!-- Jobs Grid -->
+<div class="jm-job-container">
+    @if (!loading) {
+    @if (jobs.length) {
+    <div class="jm-job-list">
+        @for (job of jobs; track job.id) {
+        <app-job-card [job]="job"></app-job-card>
+        }
+    </div>
+    } @else {
+    <div class="jm-empty-state jm-glass p-5 text-center">
+        <div class="empty-icon mb-4"><i class="bi bi-search"></i></div>
+        <h3>Aucun résultat trouvé</h3>
+        <p class="text-muted mb-4">Essayez de modifier vos filtres ou vos mots-clés.</p>
+        <button class="jm-btn jm-btn-primary" (click)="resetFilters()">
+            Réinitialiser tout
+        </button>
+    </div>
+    }
+    } @else {
+    <div class="jm-loading-content">
+        <app-loader message="Recherche des meilleures opportunités..."></app-loader>
+    </div>
+    }
+</div>

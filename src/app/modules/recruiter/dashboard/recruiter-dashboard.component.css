@@ -1,0 +1,286 @@
+.jm-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px;
+    border-radius: 30px;
+    margin-bottom: 32px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 100%);
+    backdrop-filter: blur(20px);
+}
+
+.jm-header-info h1 {
+    font-size: 2.5rem;
+    margin-bottom: 6px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.text-gradient {
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.jm-row {
+    display: flex;
+    gap: 24px;
+}
+
+.jm-col {
+    flex: 1;
+}
+
+.jm-col-6 {
+    flex: 0 0 calc(50% - 12px);
+    max-width: calc(50% - 12px);
+}
+
+.jm-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.jm-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 28px;
+    border-radius: 24px;
+    transition: transform 0.3s;
+}
+
+.jm-stat-item:hover {
+    transform: translateY(-5px);
+}
+
+.jm-stat-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+}
+
+.jm-stat-circle.p-light {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.jm-stat-circle.s-light {
+    background: var(--secondary-light);
+    color: var(--secondary);
+}
+
+.jm-stat-circle.a-light {
+    background: #f0f9ff;
+    color: #0ea5e9;
+}
+
+.jm-stat-data {
+    display: flex;
+    flex-direction: column;
+}
+
+.jm-stat-data .val {
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.jm-stat-data .lab {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.jm-chart-legend {
+    display: flex;
+    gap: 16px;
+}
+
+.leg-item {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.leg-item i {
+    font-size: 0.5rem;
+}
+
+.leg-item i.vues {
+    color: #0ea5e9;
+}
+
+.leg-item i.apps {
+    color: #f43f5e;
+}
+
+.jm-dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 32px;
+    align-items: start;
+}
+
+.fw-800 {
+    font-weight: 800;
+}
+
+.jm-link {
+    color: var(--primary);
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.jm-link:hover {
+    transform: translateX(5px);
+    color: var(--primary-hover);
+}
+
+.jm-activity-item {
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+    transition: all 0.3s;
+    border-radius: 16px;
+    margin: 0 -8px;
+    padding: 16px 8px;
+}
+
+.jm-activity-item:hover {
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.jm-activity-item:last-child {
+    border-bottom: none;
+}
+
+.jm-activity-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.jm-activity-title {
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 2px;
+    color: var(--text-main);
+}
+
+.jm-activity-subtitle {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.jm-activity-time {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    font-weight: 700;
+}
+
+.jm-action-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    text-decoration: none;
+    color: var(--text-main);
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+    background: rgba(248, 250, 252, 0.5);
+}
+
+.jm-action-item:hover {
+    background: white;
+    border-color: var(--primary-light);
+    transform: scale(1.02) translateX(8px);
+    box-shadow: 0 10px 20px rgba(79, 70, 229, 0.08);
+    color: var(--primary);
+}
+
+.action-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: white;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    border: 1px solid var(--border-color);
+}
+
+.jm-action-item:hover .action-icon {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: transparent;
+}
+
+.jm-premium-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+}
+
+.jm-card-premium {
+    background: var(--grad-primary);
+    color: white;
+    border-radius: 28px;
+    padding: 32px;
+    border: none;
+}
+
+.jm-card-premium h3 {
+    color: white;
+}
+
+.h-100 {
+    height: 100%;
+}
+
+.p-4 {
+    padding: 24px;
+}
+
+@media (max-width: 1200px) {
+    .jm-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}

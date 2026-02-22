@@ -1,0 +1,67 @@
+<div class="jm-page-header">
+    <div class="jm-header-info">
+        <h1>Modération des Offres</h1>
+        <p>Validez les nouvelles opportunités avant leur publication ({{ pendingJobs.length }} en attente).</p>
+    </div>
+    <div class="jm-header-actions">
+        <button class="jm-btn jm-btn-outline" (click)="loadPendingJobs()">
+            <i class="bi bi-arrow-clockwise"></i> Actualiser
+        </button>
+    </div>
+</div>
+
+@if (loading) {
+<div class="jm-loading">
+    <div class="jm-spinner large"></div>
+    <span>Analyse des offres entrantes...</span>
+</div>
+}
+
+@if (!loading && pendingJobs.length === 0) {
+<div class="jm-empty-state">
+    <div class="jm-empty-icon success shadow-none"><i class="bi bi-check-all"></i></div>
+    <h2>Tout est en ordre !</h2>
+    <p>Aucune offre en attente de validation pour le moment.</p>
+</div>
+}
+
+@if (!loading) {
+<div class="jm-moderation-grid">
+    @for (job of pendingJobs; track job.id) {
+    <div class="jm-card jm-mod-card">
+        <div class="jm-mod-header">
+            <div class="jm-company-icon">
+                <i class="bi bi-building"></i>
+            </div>
+            <div class="jm-mod-title-info">
+                <h3>{{ job.title }}</h3>
+                <span class="jm-company-name">{{ job.company }}</span>
+            </div>
+            <span class="jm-badge-pending">En attente</span>
+        </div>
+
+        <div class="jm-mod-body">
+            <div class="jm-mod-meta">
+                <span><i class="bi bi-geo-alt"></i> {{ job.gouvernorat }}</span>
+                <span><i class="bi bi-calendar3"></i> {{ job.createdAt | date:'shortDate' }}</span>
+            </div>
+            <div class="jm-mod-skills">
+                @for (skill of job.skills; track skill) {
+                <span>{{ skill }}</span>
+                }
+            </div>
+            <p class="jm-mod-desc">{{ job.description }}</p>
+        </div>
+
+        <div class="jm-mod-footer">
+            <button class="jm-btn jm-btn-outline danger w-100" (click)="rejectJob(job.id)">
+                <i class="bi bi-x-lg"></i> Rejeter
+            </button>
+            <button class="jm-btn jm-btn-primary w-100" (click)="approveJob(job.id)">
+                <i class="bi bi-check-lg"></i> Approuver
+            </button>
+        </div>
+    </div>
+    }
+</div>
+}

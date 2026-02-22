@@ -1,0 +1,31 @@
+<a [routerLink]="['/student/jobs', job.id]" class="jm-job-card jm-glass">
+    <div class="jm-job-info">
+        <div class="jm-job-main">
+            <h3>{{ job.title }}</h3>
+            <span class="jm-badge jm-badge-primary">{{ job.type }}</span>
+        </div>
+        <div class="jm-job-meta">
+            <span class="jm-company"><i class="bi bi-building"></i> {{ job.company }}</span>
+            <span class="jm-location"><i class="bi bi-geo-alt"></i> {{ job.gouvernorat }}</span>
+            @if (job.distance) {
+            <span class="jm-distance">
+                <i class="bi bi-cursor"></i> {{ job.distance }}km
+            </span>
+            }
+        </div>
+        <div class="jm-tag-list">
+            @for (skill of (job.skills || []).slice(0,3); track skill) {
+            <span class="jm-tag">{{ skill }}</span>
+            }
+        </div>
+    </div>
+
+    <div class="jm-job-score">
+        <div class="jm-score-circle" [style.border-color]="getScoreColor(job.matchScore || 0)">
+            <div class="jm-score-value" [style.color]="getScoreColor(job.matchScore || 0)">
+                {{ job.matchScore || 0 }}<span class="percent">%</span>
+            </div>
+        </div>
+        <div class="jm-score-label">Match IA</div>
+    </div>
+</a>

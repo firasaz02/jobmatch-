@@ -1,0 +1,101 @@
+.jm-profile-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.jm-profile-preview {
+    text-align: center;
+    padding: 40px 24px;
+}
+
+.jm-avatar-uploader {
+    position: relative;
+    display: inline-block;
+}
+
+.jm-avatar-uploader img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid var(--primary-light);
+    object-fit: cover;
+}
+
+.jm-avatar-uploader .jm-btn-icon {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: var(--primary);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 3px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.jm-user-title {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-top: 4px;
+}
+
+.jm-contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    margin-top: 24px;
+}
+
+.jm-info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.jm-info-item i {
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.jm-form-section h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 24px;
+    color: var(--text-main);
+}
+
+.jm-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.jm-textarea {
+    resize: none;
+    padding-top: 12px;
+}
+
+.my-4 {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.mt-3 {
+    margin-top: 12px;
+}
+
+@media (max-width: 992px) {
+    .jm-profile-layout {
+        grid-template-columns: 1fr;
+    }
+}

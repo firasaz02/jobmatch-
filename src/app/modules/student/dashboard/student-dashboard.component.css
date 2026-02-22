@@ -1,0 +1,251 @@
+.jm-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px;
+    border-radius: 30px;
+    margin-bottom: 32px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 100%);
+    backdrop-filter: blur(20px);
+}
+
+.jm-header-info h1 {
+    font-size: 2.5rem;
+    margin-bottom: 6px;
+    font-weight: 800;
+}
+
+.text-gradient {
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.jm-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.jm-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 28px;
+    border-radius: 24px;
+    transition: transform 0.3s;
+}
+
+.jm-stat-item:hover {
+    transform: translateY(-5px);
+}
+
+.jm-stat-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+}
+
+.jm-stat-circle.p-light {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.jm-stat-circle.s-light {
+    background: var(--secondary-light);
+    color: var(--secondary);
+}
+
+.jm-stat-circle.i-light {
+    background: #f0f9ff;
+    color: #0ea5e9;
+}
+
+.jm-stat-data {
+    display: flex;
+    flex-direction: column;
+}
+
+.jm-stat-data .val {
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.jm-stat-data .lab {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.jm-chart-legend {
+    display: flex;
+    gap: 16px;
+}
+
+.leg-item {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.leg-item i {
+    font-size: 0.5rem;
+}
+
+.leg-item i.vues {
+    color: #0ea5e9;
+}
+
+.leg-item i.apps {
+    color: #f43f5e;
+}
+
+.jm-dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 32px;
+    align-items: start;
+}
+
+.jm-section-title h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.fw-800 {
+    font-weight: 800;
+}
+
+.badge-ai {
+    font-size: 0.65rem;
+    background: var(--grad-primary);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    vertical-align: middle;
+    margin-left: 8px;
+    text-transform: uppercase;
+}
+
+.jm-select {
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text-main);
+    outline: none;
+}
+
+.jm-ai-tip {
+    display: flex;
+    gap: 20px;
+    padding: 10px;
+}
+
+.tip-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #fffbeb;
+    color: #f59e0b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.tip-body h4 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.tip-body p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.jm-location-stat {
+    background: var(--bg-main);
+    padding: 24px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px dashed var(--border-color);
+}
+
+.loc-val {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.loc-lab {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.jm-card-premium {
+    background: var(--grad-primary);
+    color: white;
+    border-radius: 28px;
+    padding: 32px;
+    border: none;
+}
+
+.jm-card-premium h3 {
+    color: white;
+    margin-bottom: 12px;
+}
+
+.jm-loading {
+    text-align: center;
+    padding: 100px 0;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.h-100 {
+    height: 100%;
+}
+
+.p-4 {
+    padding: 24px;
+}
+
+.mt-4 {
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+    .jm-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jm-stats-row {
+        grid-template-columns: 1fr;
+    }
+
+    .jm-row {
+        flex-direction: column;
+    }
+}

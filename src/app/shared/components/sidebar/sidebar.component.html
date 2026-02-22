@@ -1,0 +1,65 @@
+<div class="jm-sidebar jm-glass">
+    <div class="jm-sidebar-brand">
+        <div class="brand-icon"><i class="bi bi-intersect"></i></div>
+        <span>Tableau de bord</span>
+    </div>
+
+    <div class="jm-menu-list">
+        <!-- Dashboard Home -->
+        <a [routerLink]="'/' + role" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+            class="jm-menu-link">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span>Synthèse</span>
+        </a>
+
+        <!-- Student Menu -->
+        <ng-container *ngIf="role === 'student'">
+            <div class="jm-menu-divider">Accès Diplômé</div>
+            <a routerLink="/student/profile" routerLinkActive="active" class="jm-menu-link">
+                <i class="bi bi-person-circle"></i>Mon Profil & CV
+            </a>
+            <a routerLink="/student/jobs" routerLinkActive="active" class="jm-menu-link">
+                <i class="bi bi-search-heart"></i>Offres IA Match
+            </a>
+            <a routerLink="/student/applications" routerLinkActive="active" class="jm-menu-link">
+                <i class="bi bi-send-check-fill"></i>Mes Candidatures
+            </a>
+        </ng-container>
+
+        <!-- Recruiter Menu -->
+        <ng-container *ngIf="role === 'recruiter'">
+            <div class="jm-menu-divider">Entreprise</div>
+            <a routerLink="/recruiter/company-profile" routerLinkActive="active" class="jm-menu-link">
+                <i class="bi bi-building-fill"></i>Fiche Société
+            </a>
+            <a routerLink="/recruiter/post-job" routerLinkActive="active" class="jm-menu-link">
+                <i class="bi bi-plus-circle-dotted"></i>Publier
+            </a>
+            <a routerLink="/recruiter/my-jobs" routerLinkActive="active" class="jm-menu-link">
+                <i class="bi bi-kanban"></i>Gestion Offres
+            </a>
+        </ng-container>
+
+        <!-- Admin Menu -->
+        <ng-container *ngIf="role === 'admin'">
+            <div class="jm-menu-divider">Administration</div>
+            <a routerLink="/admin/users" routerLinkActive="active" class="jm-menu-link">
+                <i class="bi bi-people-fill"></i>Utilisateurs
+            </a>
+            <a routerLink="/admin/jobs" routerLinkActive="active" class="jm-menu-link">
+                <i class="bi bi-shield-fill-check"></i>Modération
+            </a>
+            <a routerLink="/admin/stats" routerLinkActive="active" class="jm-menu-link">
+                <i class="bi bi-bar-chart-fill"></i>Analytique
+            </a>
+        </ng-container>
+    </div>
+
+    <div class="jm-sidebar-footer">
+        <div class="jm-help-card">
+            <div class="help-icon"><i class="bi bi-lightning-charge"></i></div>
+            <p>Besoin d'aide ?</p>
+            <button class="jm-btn-mini">Support Live</button>
+        </div>
+    </div>
+</div>

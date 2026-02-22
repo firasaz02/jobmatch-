@@ -1,0 +1,95 @@
+<div class="jm-page-header">
+    <div class="jm-header-info">
+        <h1>Mon Profil Professionnel</h1>
+        <p>Gérez vos informations et votre visibilité auprès des recruteurs.</p>
+    </div>
+    <div class="jm-header-actions">
+        <button class="jm-btn jm-btn-primary" [disabled]="loading || profileForm.pristine" (click)="saveProfile()">
+            @if (loading) {
+            <span class="jm-spinner"></span>
+            }
+            {{ loading ? 'Enregistrement...' : 'Enregistrer' }}
+        </button>
+    </div>
+</div>
+
+<div class="jm-profile-layout">
+    <!-- Left sidebar: Avatar & Bio -->
+    <div class="jm-profile-aside">
+        <div class="jm-card jm-profile-preview">
+            <div class="jm-avatar-uploader">
+                <img src="https://i.pravatar.cc/150?u=sarah" alt="Avatar">
+                <button class="jm-btn-icon"><i class="bi bi-camera"></i></button>
+            </div>
+            <h2 class="mt-3">{{ profileForm.get('name')?.value }}</h2>
+            <p class="jm-user-title">{{ profileForm.get('title')?.value || 'Diplômé' }}</p>
+            <div class="jm-divider"></div>
+            <div class="jm-contact-info">
+                <div class="jm-info-item">
+                    <i class="bi bi-envelope"></i>
+                    <span>{{ profileForm.get('email')?.value }}</span>
+                </div>
+                <div class="jm-info-item">
+                    <i class="bi bi-geo-alt"></i>
+                    <span>{{ profileForm.get('location')?.value }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main content: Form -->
+    <div class="jm-profile-main">
+        <div class="jm-card">
+            <form [formGroup]="profileForm" class="jm-profile-form">
+                <div class="jm-form-section">
+                    <h3>Informations Personnelles</h3>
+                    <div class="jm-form-grid">
+                        <div class="jm-form-group">
+                            <label class="jm-label">Nom complet</label>
+                            <input type="text" class="jm-input" formControlName="name">
+                        </div>
+                        <div class="jm-form-group">
+                            <label class="jm-label">Titre professionnel</label>
+                            <input type="text" class="jm-input" formControlName="title"
+                                placeholder="ex: Diplômé(e) en Génie Logiciel">
+                        </div>
+                        <div class="jm-form-group">
+                            <label class="jm-label">Email</label>
+                            <input type="email" class="jm-input" formControlName="email">
+                        </div>
+                        <div class="jm-form-group">
+                            <label class="jm-label">Téléphone</label>
+                            <input type="text" class="jm-input" formControlName="phone">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="jm-divider my-4"></div>
+
+                <div class="jm-form-section">
+                    <h3>À propos de moi</h3>
+                    <div class="jm-form-group">
+                        <label class="jm-label">Bio / Présentation</label>
+                        <textarea class="jm-input jm-textarea" formControlName="bio" rows="4"
+                            placeholder="Décrivez votre parcours et vos aspirations..."></textarea>
+                    </div>
+                </div>
+
+                <div class="jm-divider my-4"></div>
+
+                <div class="jm-form-section">
+                    <h3>Compétences & Formation</h3>
+                    <div class="jm-form-group">
+                        <label class="jm-label">Établissement</label>
+                        <input type="text" class="jm-input" formControlName="education">
+                    </div>
+                    <div class="jm-form-group mt-3">
+                        <label class="jm-label">Compétences (séparées par des virgules)</label>
+                        <input type="text" class="jm-input" formControlName="skills"
+                            placeholder="Angular, TypeScript, UI/UX...">
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

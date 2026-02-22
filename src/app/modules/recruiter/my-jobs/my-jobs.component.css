@@ -1,0 +1,164 @@
+.jm-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 32px;
+}
+
+.jm-header-info h1 {
+    font-size: 2rem;
+    margin-bottom: 4px;
+}
+
+.jm-header-info p {
+    color: var(--text-muted);
+}
+
+.jm-loading-container {
+    padding: 100px 0;
+}
+
+.jm-table-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.jm-table-wrapper {
+    overflow-x: auto;
+}
+
+.jm-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.jm-table th {
+    padding: 20px 24px;
+    background: var(--bg-main);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.jm-table td {
+    padding: 24px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.jm-table tr:last-child td {
+    border-bottom: none;
+}
+
+.jm-table tr:hover td {
+    background: var(--bg-main);
+}
+
+.jm-td-job {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.jm-job-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.jm-job-title {
+    font-weight: 800;
+    color: var(--text-main);
+    font-size: 1rem;
+    margin-bottom: 2px;
+}
+
+.jm-job-type {
+    font-size: 0.8rem;
+    color: var(--primary);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.jm-td-date,
+.jm-td-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.jm-td-date i,
+.jm-td-location i {
+    color: var(--primary);
+}
+
+.jm-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.jm-status-badge.active {
+    background: #ecfdf5;
+    color: #10b981;
+    border: 1px solid #10b981;
+}
+
+.jm-status-badge.active::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+}
+
+.jm-table-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.justify-end {
+    justify-content: flex-end;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.jm-empty-state-card {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.jm-empty-inner {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 60px 40px;
+}
+
+.jm-empty-icon {
+    font-size: 4rem;
+    color: var(--text-muted);
+    opacity: 0.4;
+}
+
+.mt-4 {
+    margin-top: 24px;
+}
